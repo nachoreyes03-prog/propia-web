@@ -60,10 +60,11 @@
 
 /* ------------------------------------------------------------ director: banda grafito con lista */
 .dir { padding-block: var(--sec); background: var(--grafito); color: var(--claro); align-items: start; }
-.dir-a { grid-column: 2 / 7; padding-right: var(--g); }
+.dir-cara { grid-column: 2 / 6; grid-row: 1 / 3; aspect-ratio: 1; }   /* retrato en duotono, a ras de las líneas */
+.dir-a { grid-column: 7 / 14; grid-row: 1; padding-right: var(--g); }
 .dir-a h2 { font-size: var(--t-1); font-weight: 500; }
 .dir-a p { margin-top: 8px; color: rgba(226, 232, 236, .72); }
-.dir-l { grid-column: 8 / 14; }
+.dir-l { grid-column: 7 / 14; grid-row: 2; margin-top: 32px; }
 .dir-l li { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); padding-block: 18px; border-top: 1px solid rgba(226, 232, 236, .18); font-size: 15px; line-height: 1.45; }
 .dir-l li:last-child { border-bottom: 1px solid rgba(226, 232, 236, .18); }
 .dir-l b { font-weight: 600; }
@@ -143,7 +144,9 @@
   .pan { order: calc(var(--i) * 2 + 1); }
   .pan-tx { padding: 20px var(--m) 28px; }
   .dir { row-gap: 32px; }
-  .dir-a, .dir-l { grid-column: 2 / 14; }
+  .dir-cara { grid-column: 2 / 14; grid-row: auto; }
+  .dir-a, .dir-l { grid-column: 2 / 14; grid-row: auto; }
+  .dir-l { margin-top: 0; }
   .dir-l li { grid-template-columns: 1fr; row-gap: 2px; }
   .otras { row-gap: 32px; }
   .otras-t, .otras-l { grid-column: 2 / 14; }

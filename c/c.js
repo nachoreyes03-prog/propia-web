@@ -50,6 +50,7 @@
   /* ---------- índice, director, otras ---------- */
   ScrollTrigger.batch('.tab', { start: 'top 92%', once: true, onEnter: els => gsap.from(els, { x: reduce ? 0 : -30, autoAlpha: 0, duration: M.dur, ease: M.ease, stagger: M.stagger * .6 }) });
   P.destapa('.pan.on .pan-foto', 'izq');
+  P.destapa('.dir-cara', 'izq');
   P.sube('.dir-l li, .otras-l li');
 
   /* ---------- contacto: los tres bloques ---------- */

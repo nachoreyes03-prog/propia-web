@@ -668,6 +668,10 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
 .cargos li { grid-template-columns: 1fr; }
 .matri strong { font-family: var(--f-disp); font-weight: 500; letter-spacing: -.02em; }
 .matri .mono { font-size: .8125rem; }
+.dir .grilla { align-items: start; }
+.dir-cara { aspect-ratio: 4 / 5; }
+.dir-cara img { object-position: 50% 20%; }
+.dir-tx .dir-cargos { margin-top: clamp(32px, 4vw, 48px); }
 
 /* ---------- otras áreas: cuatro por fila, solo texto (no repite el diseño de servicios) */
 .otras-h { margin-bottom: clamp(40px, 5vw, 72px); }
@@ -698,7 +702,7 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
   .hdr-der .btn { display: inline-flex; }
   .est-foto { aspect-ratio: 16 / 11; margin-bottom: 40px; }
   .srv-fila .kolo-s { display: block; }
-  .dir-cargos { margin-top: 40px; }
+  .dir-cara { aspect-ratio: 1; margin-bottom: 40px; }
   .otras-grilla li { grid-column: span 2; }
 }
 @media (max-width: 760px) {
