@@ -694,8 +694,8 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
 .pie h4 { font-family: var(--f-texto); font-size: .875rem; font-weight: 600; color: var(--claro); }
 .pie-bajo { font-size: .875rem; }
 
-/* ---------- WhatsApp flotante (solo celular, aparece cuando no hay otro WhatsApp a la vista) */
-.fab { display: none; }
+/* Sin WhatsApp flotante en el celu (pedido de Nacho): el del encabezado ya está siempre a la vista
+   y eran dos botones diciendo lo mismo todo el tiempo. */
 
 @media (max-width: 900px) {
   .hdr-nav { display: none; }
@@ -709,13 +709,6 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
   .hero { --zoom: 1.3; }
   .hero-foto img { object-position: 47% 50%; transform-origin: 42% 100%; }
   .hero-texto { bottom: 40px; }
-  .fab {
-    position: fixed; z-index: calc(var(--z-hdr) - 1); left: var(--margen); right: var(--margen); bottom: calc(14px + env(safe-area-inset-bottom));
-    display: flex; justify-content: center; height: 56px; font-size: 1rem;
-    transform: translateY(calc(100% + 30px)); transition: transform .6s var(--ease); box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
-  }
-  .fab.on { transform: none; }
-  .pie { padding-bottom: 96px; }
 }
 @media (max-width: 520px) {
   .otras-grilla li { grid-column: 1 / -1; }
@@ -753,3 +746,7 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
 .hero-cerr { will-change: transform; }        /* capa propia: al abrirse la cerradura solo se redibuja la tapa */
 .hero-cerr .tapa { fill: var(--grafito); }    /* ahora la tapa es un trazado con agujero, no un rect con máscara */
 .hero-foto img { will-change: transform; }    /* la foto se agranda en la placa de video, sin redibujarse */
+
+/* En el celu los bloques que entran de costado (estudio, dirección) quedaban 120 px afuera antes de aparecer
+   y ensanchaban la página a 477 px: Chrome la achicaba. Cada banda recorta lo que sale por los costados. */
+.banda { overflow-x: clip; }

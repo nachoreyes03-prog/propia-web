@@ -114,8 +114,10 @@
     if (!text || (st.active === b && st.shown)) return;
     var col = colorsOf(b);
     // The tooltip takes the button's own color, so it reads as coming out of it
-    st.group.style.setProperty('--pour-color', col.bg);
-    st.group.style.setProperty('--pour-text', col.text);
+    // The group keeps the current colors in --pour-now: the buttons' own --pour-color stays untouched,
+    // so a neighbour never inherits the previous button's color (white tip with white text, black with black)
+    st.group.style.setProperty('--pour-now', col.bg);
+    st.group.style.setProperty('--pour-now-text', col.text);
     st.measure.textContent = text;
     var m = { w: st.measure.offsetWidth, h: st.measure.offsetHeight };
     var r = rectIn(st.group, b);

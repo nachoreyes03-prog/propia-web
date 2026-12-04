@@ -65,7 +65,7 @@
   position: absolute;
   left: 0;
   top: var(--pour-room, 64px);
-  background: var(--pour-color, #141414);
+  background: var(--pour-now, var(--pour-color, #141414));
   will-change: transform, width, height;
 }
 [data-pour~="below"] > .pour-goo > .pour-src, [data-pour~="below"] > .pour-goo > .pour-bg { top: 0; }
@@ -101,7 +101,7 @@
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--pour-text, #fff);
+  color: var(--pour-now-text, var(--pour-text, #fff));
   white-space: nowrap;
   transition: transform var(--pour-move, 320ms) cubic-bezier(0.22, 1, 0.36, 1), width var(--pour-move, 320ms) cubic-bezier(0.22, 1, 0.36, 1);
 }
