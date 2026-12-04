@@ -157,3 +157,12 @@
 
 /* el WhatsApp flotante lleva un borde grafito para no perderse sobre los bloques verdes */
 .fab { box-shadow: 0 0 0 2px var(--grafito), 0 6px 18px rgba(0, 0, 0, .22); }
+
+/* ------------------------------------------------------------ letra más gruesa donde quedaba muy fina (pedido de Nacho, 4-dic) */
+.est-t, .cto-t { font-weight: 500; }
+.otras-l h3 { font-weight: 400; }
+.est-p1, .est-p2, .card-l, .dir-rol, .cargos span, .sede-nota { font-weight: 500; color: rgba(24, 24, 24, .88); opacity: 1; }
+.card-pan, .dir-mats, .cargos li { font-weight: 500; }
+.sedes h3 { opacity: .9; }
+.sedes a { font-weight: 500; }
+.otras-l p { font-weight: 500; color: rgba(226, 232, 236, .82); }

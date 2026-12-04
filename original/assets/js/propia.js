@@ -79,8 +79,6 @@
     const h1 = hero.querySelector('h1');
     const pista = hero.querySelector('.hero-pista');
     if (!svg || !tapa) { mostrar(h1); return; }
-    // el header va en grafito mientras atrás está la tapa verde, y en claro cuando ya se ve la foto
-    if (hdr) hdr.classList.add('sobre-agua');
 
     // la cerradura en sus propias unidades: círculo de radio 38 en (0,0); la caña baja hasta y = 148
     const K = { radio: 38, alto: 186, medio: 55 };
@@ -129,7 +127,6 @@
         scrub: true,   // Lenis ya suaviza el scroll: un segundo suavizado acá lo hacía sentir pesado
         invalidateOnRefresh: true,
         anticipatePin: 1,
-        onUpdate: self => hdr && hdr.classList.toggle('sobre-agua', self.progress < 0.78),
       },
     });
     tl.fromTo(e, { s: () => s0 }, { s: () => sFin, duration: 1, ease: 'power3.in', onUpdate: pintar, immediateRender: false }, 0)

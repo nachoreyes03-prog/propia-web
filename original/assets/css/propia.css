@@ -748,34 +748,8 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
 .pie { border-top: 0; }
 
 /* =====================================================================================================
-   4.ª ronda (Cami y Nacho): más color. La aguamarina pasa a ser el fondo principal
-   (cerradura, estudio, otras áreas y contacto) y el grafito queda para servicios y el pie.
+   4.ª ronda: la cerradura del inicio más liviana (el scroll tironeaba). Los colores quedan como antes.
    ===================================================================================================== */
-
-/* ---------- hero: la tapa de la cerradura es verde; texto y botón principal en grafito */
-.hero { color: var(--grafito); }
 .hero-cerr { will-change: transform; }        /* capa propia: al abrirse la cerradura solo se redibuja la tapa */
-.hero-cerr .tapa { fill: var(--agua); }
+.hero-cerr .tapa { fill: var(--grafito); }    /* ahora la tapa es un trazado con agujero, no un rect con máscara */
 .hero-foto img { will-change: transform; }    /* la foto se agranda en la placa de video, sin redibujarse */
-.hero-texto .txt { color: var(--grafito); }
-.hero .btn:not(.claro) { --bg: var(--grafito); --fg: var(--claro); --bg-h: #000; }
-
-/* ---------- header sobre la tapa verde (cuando se ve la foto vuelve a claro) */
-.hdr .btn { transition: background-color .45s var(--ease), color .45s var(--ease); }
-.hdr.sobre-agua:not(.solida) { color: var(--grafito); }
-.hdr.sobre-agua:not(.solida) .btn { --bg: var(--grafito); --fg: var(--claro); --bg-h: #000; }
-.hdr.sobre-agua:not(.solida) .hdr-nav a:hover { color: inherit; }
-
-/* ---------- secciones verdes: el botón principal pasa a grafito para que no se pierda */
-.t-agua .btn:not(.claro) { --bg: var(--grafito); --fg: var(--claro); --bg-h: #000; }
-.t-agua .tab { border-color: rgba(24, 24, 24, .3); }
-.t-agua .tab[aria-selected="true"] { background: var(--grafito); color: var(--claro); border-color: var(--grafito); }
-.t-agua .sede-datos a:hover { color: inherit; border-color: transparent; }
-
-/* ---------- formulario sobre verde: campos verde claro con letra grafito */
-.t-agua .campo input, .t-agua .campo select, .t-agua .campo textarea { background-color: rgba(255, 255, 255, .42); color: var(--grafito); }
-.t-agua .campo input::placeholder, .t-agua .campo textarea::placeholder { color: rgba(24, 24, 24, .5); }
-.t-agua .campo input:focus, .t-agua .campo select:focus, .t-agua .campo textarea:focus { box-shadow: 0 0 0 2px var(--grafito); }
-
-/* ---------- el WhatsApp flotante lleva un borde grafito para no perderse sobre las bandas verdes */
-@media (max-width: 760px) { .fab { box-shadow: 0 0 0 2px var(--grafito), 0 6px 18px rgba(0, 0, 0, .22); } }
