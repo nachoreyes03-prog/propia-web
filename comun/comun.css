@@ -19,6 +19,10 @@
   --g: clamp(16px, 1.7vw, 28px);        /* aire a la derecha de los textos */
   --sec: clamp(88px, 11vw, 176px);      /* aire entre secciones */
   --hdr: 72px;
+  --r: 22px;                            /* esquinas redondeadas (pedido de Mariano: menos estricto) */
+  --r-chico: 14px;
+  --gris-grafito: #2c3033;              /* color alternativo para tarjetas y campos */
+  --aire: 10px;                         /* separación entre bloques redondeados y el borde */
 
   --t-hero: clamp(2.5rem, 6vw, 6rem);
   --t-1: clamp(2rem, 4.2vw, 4.25rem);
@@ -105,7 +109,7 @@ p { text-wrap: pretty; }
 .form { display: grid; gap: 14px; padding-top: 22px; }
 .form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
 .form input, .form textarea {
-  width: 100%; padding: 13px 14px; border: 1.5px solid currentColor; border-radius: inherit; background: transparent;
+  width: 100%; padding: 13px 14px; border: 1.5px solid currentColor; border-radius: var(--r-chico); background: transparent;
   font-size: 16px; font-weight: 400;
 }
 .form textarea { min-height: 120px; resize: vertical; }

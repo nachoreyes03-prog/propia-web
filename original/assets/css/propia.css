@@ -720,3 +720,38 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
 @media (max-width: 520px) {
   .otras-grilla li { grid-column: 1 / -1; }
 }
+
+/* =====================================================================================================
+   3.ª ronda (pedido de Mariano): que no se vea tan profesional, ajustado ni estricto.
+   Sin líneas de grilla de fondo · esquinas redondeadas en fotos, bandas, tarjetas, mapa y campos ·
+   gris grafito como color alternativo para tarjetas y campos sobre el grafito
+   ===================================================================================================== */
+:root { --r: 22px; --r-chico: 14px; --gris-grafito: #2c3033; --aire: 10px; }
+.lineas::before { content: none; }
+
+/* bandas claras y aguamarina: bloques redondeados con un poco de aire alrededor */
+.banda.t-cla, .banda.t-agua { margin: var(--aire); border-radius: var(--r); }
+
+/* fotos, visor y mapa */
+.est-foto, .dir-cara { border-radius: var(--r); }
+.srv-visor .marco { overflow: hidden; border-radius: var(--r); }
+.mapa { border: 0; border-radius: var(--r); }
+.matri { border-radius: var(--r-chico); }
+
+/* servicios: tarjetas gris grafito en vez de líneas */
+.srv-lista { display: grid; gap: 10px; border-top: 0; }
+.srv-item { padding-inline: clamp(18px, 2vw, 28px); border-bottom: 0; border-radius: var(--r); background: var(--gris-grafito); }
+.srv-fila { padding: 24px 0 22px; }
+.srv-fila .kolo-s, .srv-fila.is-on .kolo-s { border-color: rgba(226, 232, 236, .35); }
+.srv-fila:hover .kolo-s, .srv-fila[aria-expanded="true"] .kolo-s { border-color: var(--agua); }
+
+/* otras áreas: bloques suaves en vez de líneas */
+.otras-grilla { column-gap: 10px; row-gap: 10px; }
+.otras-grilla li { padding: 22px 22px 24px; border-top: 0; border-radius: var(--r); background: rgba(24, 24, 24, .08); }
+
+/* formulario: campos redondeados sobre gris grafito (antes, solo una línea abajo) */
+.campo input, .campo select, .campo textarea { padding: 13px 16px; border: 0; border-radius: var(--r-chico); background-color: var(--gris-grafito); }
+.campo input:focus, .campo select:focus, .campo textarea:focus { box-shadow: 0 0 0 2px var(--agua); }
+.campo input:user-invalid, .campo textarea:user-invalid { box-shadow: 0 0 0 2px #ff8a7a; }
+
+.pie { border-top: 0; }

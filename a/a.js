@@ -1,5 +1,5 @@
 /* Versión A · movimiento
-   La grilla se dibuja al entrar, el logotipo sube letra por letra, las fotos se destapan.
+   El logotipo sube letra por letra, las fotos se destapan.
    Con "menos movimiento" queda todo más corto y suave. */
 (() => {
   const P = window.PROPIA;
@@ -14,8 +14,7 @@
 
   // entrada: la grilla, la foto y el logotipo
   const tl = gsap.timeline({ defaults: { ease: M.ease } });
-  tl.from('.lineas i', { scaleY: 0, transformOrigin: '50% 0%', duration: reduce ? .5 : 1.2, stagger: reduce ? .02 : .05 }, 0)
-    .from('.hero-foto img', { scale: reduce ? 1.04 : 1.14, duration: reduce ? 1 : 2.2, ease: 'expo.out' }, 0)
+  tl.from('.hero-foto img', { scale: reduce ? 1.04 : 1.14, duration: reduce ? 1 : 2.2, ease: 'expo.out' }, 0)
     .from('.marca-xl path', { yPercent: 110, duration: reduce ? .6 : 1.1, stagger: reduce ? .03 : .07 }, reduce ? .1 : .35)
     .from('.hero-a, .hero-b, .hero-c, .hdr > *', { y: M.y, autoAlpha: 0, duration: M.dur, stagger: .06 }, reduce ? .2 : .7);
 
