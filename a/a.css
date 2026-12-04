@@ -18,7 +18,7 @@
 /* ------------------------------------------------------------ hero: foto a sangre + logotipo de borde a borde de la grilla */
 .hero { position: relative; min-height: 100svh; grid-template-rows: 1fr auto auto; row-gap: clamp(18px, 2.4vw, 36px); padding-bottom: clamp(20px, 3vw, 44px); overflow: hidden; }
 .hero-foto { position: absolute; inset: var(--aire); border-radius: var(--r); }
-.hero-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24, 24, 24, 0) 35%, rgba(24, 24, 24, .5) 100%), rgba(0, 120, 96, .24); }   /* filtro verde suave + más oscuro abajo, donde va el texto */
+.hero-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24, 24, 24, 0) 35%, rgba(24, 24, 24, .5) 100%), rgba(24, 24, 24, .24); }   /* filtro negro suave + más oscuro abajo, donde va el texto */
 .hero > :not(.hero-foto) { position: relative; }
 .hero-a, .hero-b { grid-row: 2; align-self: end; font-family: var(--f-disp); font-size: var(--t-3); font-weight: 500; line-height: 1.2; }
 .hero-a { grid-column: 2 / 6; }
@@ -166,3 +166,18 @@
 .sedes h3 { opacity: .9; }
 .sedes a { font-weight: 500; }
 .otras-l p { font-weight: 500; color: rgba(226, 232, 236, .82); }
+
+/* ------------------------------------------------------------ logo completo, como en la primera: PROPIA | Derecho inmobiliario */
+.hdr-logo, .pie-logo { width: auto; justify-self: start; align-items: center; }
+.va .logo-marca { width: auto; height: 21px; }
+.logo-barra { width: 1px; height: 23px; margin: 0 7px; background: currentColor; opacity: .9; }
+.logo-desc { font-family: var(--f-disp); font-weight: 400; font-size: 9.2px; line-height: 1.08; letter-spacing: -.06em; }
+.pie-logo .logo-marca { height: 26px; }
+.pie-logo .logo-barra { height: 28px; margin: 0 8px; }
+.pie-logo .logo-desc { font-size: 11.2px; }
+.hdr-logo .logo-marca { flex: none; }   /* el logo no se achica para hacer lugar */
+@media (max-width: 760px) { .va .hdr-logo .logo-marca { height: 18px; } }
+@media (max-width: 359px) {   /* celus muy angostos: el WhatsApp del encabezado queda solo con el ícono (abajo está el flotante) */
+  .hdr-cta .btn { width: 40px; padding: 0; justify-content: center; }
+  .hdr-cta .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

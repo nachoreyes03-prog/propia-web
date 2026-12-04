@@ -162,3 +162,18 @@
   .pie { row-gap: 12px; padding-bottom: 96px; }
   .pie-logo, .pie-a, .pie-b, .pie-c { grid-column: 2 / 14; justify-self: start; }
 }
+
+/* ------------------------------------------------------------ logo completo, como en la primera: PROPIA | Derecho inmobiliario */
+.vc .logo-marca { width: auto; height: 21px; }
+.pie-logo { width: auto; justify-self: start; align-items: center; }
+.logo-barra { width: 1px; height: 23px; margin: 0 7px; background: currentColor; opacity: .9; }
+.logo-desc { font-family: var(--f-disp); font-weight: 400; font-size: 9.2px; line-height: 1.08; letter-spacing: -.06em; }
+.pie-logo .logo-marca { height: 26px; }
+.pie-logo .logo-barra { height: 28px; margin: 0 8px; }
+.pie-logo .logo-desc { font-size: 11.2px; }
+.hdr-logo .logo-marca { flex: none; }   /* el logo no se achica para hacer lugar */
+@media (max-width: 760px) {
+  .hdr-logo { grid-column: 1 / 9; padding-right: 12px; }
+  .hdr-wa { grid-column: 9 / -1; gap: 8px; padding-inline: 12px; }
+  .vc .hdr-logo .logo-marca { height: 18px; }
+}
