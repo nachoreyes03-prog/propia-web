@@ -1,0 +1,131 @@
+/* PROPIA · base común de las 3 versiones
+   Marca: aguamarina #00BA95 · grafito #181818 · gris claro #E2E8EC
+   Tipografía: Montserrat Alternates (títulos) + Montserrat (texto y botones). Nada de monoespaciadas.
+   Grilla: 12 columnas SIN calle (gutter). Así las fotos caen justo sobre las líneas de la grilla y el
+   texto arranca exactamente en una línea; la separación del texto la da su padding derecho.
+   Líneas de la grilla:  1 = borde de la pantalla · 2 = inicio col 1 · 14 = fin col 12 · 15 = borde */
+
+:root {
+  --grafito: #181818;
+  --claro: #e2e8ec;
+  --agua: #00ba95;
+  --agua-h: #00a888;
+  --blanco: #ffffff;
+
+  --f-disp: "Montserrat Alternates", "Montserrat", system-ui, sans-serif;
+  --f-txt: "Montserrat", system-ui, sans-serif;
+
+  --m: clamp(20px, 4.4vw, 72px);        /* margen lateral */
+  --g: clamp(16px, 1.7vw, 28px);        /* aire a la derecha de los textos */
+  --sec: clamp(88px, 11vw, 176px);      /* aire entre secciones */
+  --hdr: 72px;
+
+  --t-hero: clamp(2.5rem, 6vw, 6rem);
+  --t-1: clamp(2rem, 4.2vw, 4.25rem);
+  --t-2: clamp(1.5rem, 2.5vw, 2.4rem);
+  --t-3: clamp(1.15rem, 1.45vw, 1.4rem);
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --z-lineas: 1; --z-fab: 30; --z-hdr: 40; --z-saltar: 60;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--hdr); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; font-family: var(--f-txt); font-size: clamp(1rem, .96rem + .2vw, 1.0625rem); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip;
+}
+img, svg, iframe { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--f-disp); font-weight: 500; letter-spacing: -.025em; line-height: 1.04; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--agua); color: var(--grafito); }
+:focus-visible { outline: 2px solid var(--agua); outline-offset: 3px; }
+
+.saltar { position: fixed; left: 12px; top: -60px; z-index: var(--z-saltar); background: var(--agua); color: var(--grafito); padding: 10px 16px; font-weight: 600; }
+.saltar:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ------------------------------------------------------------ grilla */
+.g { display: grid; grid-template-columns: var(--m) repeat(12, minmax(0, 1fr)) var(--m); }
+.g > * { min-width: 0; }
+.tx { padding-right: var(--g); }            /* texto: borde izquierdo en la línea, aire a la derecha */
+.foto { position: relative; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ------------------------------------------------------------ logo */
+.logo { display: inline-flex; color: currentColor; }
+.logo svg { width: 100%; height: auto; }
+
+/* ------------------------------------------------------------ botones (criterio de la skill botones)
+   Relleno sólido, alto contraste, misma tipografía que el texto. Sin flechas. */
+.btn {
+  --alto: 48px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--alto); padding: 0 24px; border-radius: 999px;
+  font: 600 15px/1 var(--f-txt); letter-spacing: -.005em; white-space: nowrap;
+  background: var(--grafito); color: var(--claro);
+  transition: background-color .25s var(--ease), color .25s var(--ease), transform .15s var(--ease), box-shadow .25s var(--ease);
+  --pour-text: var(--claro);
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--chico { --alto: 40px; padding: 0 18px; font-size: 14px; }
+.btn--wa { background: var(--agua); color: var(--grafito); --pour-text: var(--grafito); }
+.btn--wa:hover { background: var(--agua-h); }
+.btn--osc:hover { background: #2a2a2a; }
+.btn--claro { background: var(--claro); color: var(--grafito); --pour-text: var(--grafito); }
+.btn--claro:hover { background: #d3dbe0; }
+.btn--blanco { background: var(--blanco); color: var(--grafito); --pour-text: var(--grafito); }
+.btn--blanco:hover { background: var(--claro); }
+.btn--linea { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn--linea:hover { background: rgba(127, 127, 127, .12); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* el + que se vuelve × (abre y cierra) */
+.mas { position: relative; display: inline-block; width: 14px; height: 14px; flex: none; }
+.mas::before, .mas::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; margin-top: -1px; background: currentColor; transition: transform .45s var(--ease); }
+.mas::after { transform: rotate(90deg); }
+[aria-expanded="true"] .mas::before { transform: rotate(135deg); }
+[aria-expanded="true"] .mas::after { transform: rotate(225deg); }
+
+/* panel plegable: se abre en el lugar, sin ir a otra página */
+.plega { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.plega > div { overflow: hidden; min-height: 0; }
+.abierto > .plega, [aria-expanded="true"] + .plega { grid-template-rows: 1fr; }
+
+/* ------------------------------------------------------------ formulario (va plegado debajo de WhatsApp) */
+.form { display: grid; gap: 14px; padding-top: 22px; }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.form input, .form textarea {
+  width: 100%; padding: 13px 14px; border: 1.5px solid currentColor; border-radius: inherit; background: transparent;
+  font-size: 16px; font-weight: 400;
+}
+.form textarea { min-height: 120px; resize: vertical; }
+.form input::placeholder, .form textarea::placeholder { color: currentColor; opacity: .6; }
+.form .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form button { justify-self: start; }
+
+/* ------------------------------------------------------------ WhatsApp flotante (solo celular) */
+.fab { display: none; }
+@media (max-width: 760px) {
+  .fab {
+    position: fixed; z-index: var(--z-fab); left: var(--m); right: var(--m); bottom: calc(14px + env(safe-area-inset-bottom));
+    display: flex; height: 56px; font-size: 16px;
+    transform: translateY(calc(100% + 30px)); transition: transform .6s var(--ease);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  }
+  .fab.on { transform: none; }
+  .form .fila { grid-template-columns: 1fr; }
+}
+
+/* si el JS no corre, todo se ve igual (los títulos solo se ocultan mientras se arma la animación) */
+.js [data-lineas] { visibility: hidden; animation: aparece 0s 2.5s forwards; }
+@keyframes aparece { to { visibility: visible; } }
