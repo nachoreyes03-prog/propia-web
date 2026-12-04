@@ -71,23 +71,28 @@
 
   function heroCerradura() {
     const svg = hero.querySelector('.hero-cerr');
-    const hueco = hero.querySelector('#hueco');
+    const tapa = hero.querySelector('.hero-cerr .tapa');
     const foto = hero.querySelector('.hero-foto img');
     const velo = hero.querySelector('.hero-velo');
     const marca = hero.querySelector('.hero-marca');
     const texto = hero.querySelector('.hero-texto');
     const h1 = hero.querySelector('h1');
     const pista = hero.querySelector('.hero-pista');
-    if (!svg || !hueco) { mostrar(h1); return; }
+    if (!svg || !tapa) { mostrar(h1); return; }
+    // el header va en grafito mientras atrás está la tapa verde, y en claro cuando ya se ve la foto
+    if (hdr) hdr.classList.add('sobre-agua');
 
     // la cerradura en sus propias unidades: círculo de radio 38 en (0,0); la caña baja hasta y = 148
     const K = { radio: 38, alto: 186, medio: 55 };
     const e = { s: 1, abre: 0 };
     let W = 0, H = 0, cx = 0, cy = 0, s0 = 1, sFin = 20;
 
+    // un solo trazado: la pantalla entera menos el agujero (evenodd). Antes era una máscara, que el navegador
+    // redibujaba completa en cada cuadro y hacía que el arranque del scroll tironeara.
     const pintar = () => {
       const s = Math.max(e.s * e.abre, 0.0001);
-      hueco.setAttribute('transform', `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${s.toFixed(4)})`);
+      const X = v => (cx + v * s).toFixed(1), Y = v => (cy + v * s).toFixed(1), R = (K.radio * s).toFixed(1);
+      tapa.setAttribute('d', `M0 0H${W}V${H}H0Z M${X(17.7)} ${Y(33.6)}A${R} ${R} 0 1 0 ${X(-17.7)} ${Y(33.6)}L${X(-40)} ${Y(148)}H${X(40)}Z`);
     };
     const medir = () => {
       W = hero.clientWidth; H = hero.clientHeight;
@@ -121,9 +126,10 @@
         start: 'top top',
         end: () => '+=' + Math.round(hero.clientHeight * 1.4),
         pin: true,
-        scrub: 0.6,
+        scrub: true,   // Lenis ya suaviza el scroll: un segundo suavizado acá lo hacía sentir pesado
         invalidateOnRefresh: true,
         anticipatePin: 1,
+        onUpdate: self => hdr && hdr.classList.toggle('sobre-agua', self.progress < 0.78),
       },
     });
     tl.fromTo(e, { s: () => s0 }, { s: () => sFin, duration: 1, ease: 'power3.in', onUpdate: pintar, immediateRender: false }, 0)

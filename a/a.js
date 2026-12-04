@@ -40,5 +40,4 @@
   }));
 
   P.sube('.cto-acc, .cto-sedes, .cto-datos');
-  if (!reduce) gsap.fromTo('.cto-foto img', { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.cto', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 })();
