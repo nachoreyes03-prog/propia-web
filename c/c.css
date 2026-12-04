@@ -177,3 +177,8 @@
   .hdr-wa { grid-column: 9 / -1; gap: 8px; padding-inline: 12px; }
   .vc .hdr-logo .logo-marca { height: 18px; }
 }
+
+/* ------------------------------------------------------------ estudio: cada bloque con su título arriba y el texto abajo (jerarquía, pedido de Nacho) */
+.tile { display: flex; flex-direction: column; justify-content: flex-end; }
+.tile-t { margin-bottom: auto; padding-bottom: 28px; font-family: var(--f-disp); font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.tile p { font-weight: 500; }
