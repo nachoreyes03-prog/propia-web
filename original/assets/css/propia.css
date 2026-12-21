@@ -750,3 +750,18 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
 /* En el celu los bloques que entran de costado (estudio, dirección) quedaban 120 px afuera antes de aparecer
    y ensanchaban la página a 477 px: Chrome la achicaba. Cada banda recorta lo que sale por los costados. */
 .banda { overflow-x: clip; }
+
+/* ---------- ronda de Mariano (21-dic): su bio va antes del estudio y los cargos llevan "Se desempeñó como" */
+.cargos-ex { margin-bottom: 14px; color: var(--tinta-2); font-size: .975rem; }
+/* la cerradura mira un apretón de manos (antes un chalet): el círculo enmarca los pulgares */
+.hero { --zoom: 1.8; }
+.hero-foto img { transform-origin: 29% 100%; }
+@media (min-width: 761px) and (orientation: portrait) {   /* tablet parada: la foto se recorta distinto y el apretón quedaba fuera */
+  .hero { --zoom: 1.3; }
+  .hero-foto img { object-position: 62% 40%; transform-origin: 60% 40%; }
+}
+.srv-pan .intro + .intro { margin-top: 0; }   /* edificios nuevos + fideicomisos: dos párrafos seguidos */
+@media (max-width: 760px) {   /* en el celu la cerradura es chica: el círculo muestra la punta de un pulgar */
+  .hero { --zoom: 1.32; }
+  .hero-foto img { object-position: 54% 50%; transform-origin: 40% 100%; }
+}

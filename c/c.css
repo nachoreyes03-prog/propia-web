@@ -182,3 +182,7 @@
 .tile { display: flex; flex-direction: column; justify-content: flex-end; }
 .tile-t { margin-bottom: auto; padding-bottom: 28px; font-family: var(--f-disp); font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 500; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
 .tile p { font-weight: 500; }
+
+/* ronda de Mariano (21-dic): "Se desempeñó como" antes de los cargos */
+.dir-l .dir-ex { border-top: 0; padding-block: 0 10px; }
+.dir-l .dir-ex b { font-weight: 500; color: rgba(226, 232, 236, .72); }
