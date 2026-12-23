@@ -765,3 +765,11 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
   .hero { --zoom: 1.32; }
   .hero-foto img { object-position: 54% 50%; transform-origin: 40% 100%; }
 }
+
+/* ---------- contacto (23-dic): la cita previa se tiene que ver; el número va escrito en el pie */
+.sede-datos { display: block; }
+.sede-dir { display: grid; justify-items: start; gap: 16px; }
+.sede-dir[hidden] { display: none; }
+.con-cita { padding: 11px 16px; border-radius: var(--r-chico); background: var(--agua); color: var(--tinta-osc); font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.pie-cita { color: var(--agua); }
+.pie .pie-tel { font-size: 1.375rem; font-weight: 500; line-height: 1.3; white-space: nowrap; }

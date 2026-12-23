@@ -10,6 +10,7 @@
   const CONFIG = {
     whatsapp: '5492230000000',      // NÚMERO DE PRUEBA: poner acá el WhatsApp de Mariano (54 9 + característica + número)
     telefono: '+5492230000000',     // ídem, para el botón Llamar
+    telefonoTexto: '223 000-0000',  // ídem, como se lee en el pie (después de cambiarlo, correr generar.pl)
     mail: 'info@propiaderechoinmobiliario.com',
     hola: 'Hola, quiero hacer una consulta.',
     por: t => 'Hola, quiero consultar por ' + t + '.'
@@ -63,7 +64,7 @@
       'Nombre: ' + (d.get('nombre') || ''),
       'Correo: ' + (d.get('correo') || ''),
       'Teléfono: ' + (d.get('telefono') || ''),
-      'Zona y horario para la entrevista: ' + (d.get('zona') || ''),
+      ...(d.has('zona') ? ['Zona y horario para la entrevista: ' + d.get('zona')] : []),
       '', d.get('consulta') || ''
     ].join('\n');
     location.href = 'mailto:' + CONFIG.mail + '?subject=' + encodeURIComponent('Consulta desde la web') + '&body=' + encodeURIComponent(cuerpo);
