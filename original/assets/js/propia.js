@@ -74,6 +74,7 @@
     const tapa = hero.querySelector('.hero-cerr .tapa');
     const foto = hero.querySelector('.hero-foto img');
     const velo = hero.querySelector('.hero-velo');
+    const blanco = hero.querySelector('.hero-blanco');
     const marca = hero.querySelector('.hero-marca');
     const texto = hero.querySelector('.hero-texto');
     const h1 = hero.querySelector('h1');
@@ -95,8 +96,7 @@
     const medir = () => {
       W = hero.clientWidth; H = hero.clientHeight;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const movil = W < 760;
-      // posición pensada para que el círculo enmarque la cúpula de la foto (ver --zoom y transform-origin en el CSS)
+      const movil = W < 760 || H > W;   // celu y tablet parada: la cerradura va arriba del texto (blanca, no puede quedar detrás)
       s0 = (movil ? H * 0.26 : H * 0.6) / K.alto;
       cx = movil ? W * 0.42 : W * 0.70;
       const centroY = movil ? H * 0.27 : H * 0.537;
@@ -132,6 +132,8 @@
     tl.fromTo(e, { s: () => s0 }, { s: () => sFin, duration: 1, ease: 'power3.in', onUpdate: pintar, immediateRender: false }, 0)
       .to(texto, { y: -40, autoAlpha: 0, duration: 0.32, ease: 'power1.in' }, 0)
       .fromTo(foto, { scale: () => parseFloat(getComputedStyle(hero).getPropertyValue('--zoom')) || 1.14 }, { scale: 1, duration: 1 }, 0)
+      // la cerradura arranca blanca; la foto aparece cuando el agujero ya es grande y se entiende el apretón de manos
+      .fromTo(blanco, { opacity: 1 }, { opacity: 0, duration: 0.22 }, 0.42)
       .to(velo, { opacity: 0.4, duration: 0.25 }, 0.72)
       .fromTo(marca, { autoAlpha: 0, y: reduce ? 0 : 70 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'power2.out' }, 0.74)
       .to({}, { duration: 0.18 });
@@ -148,8 +150,10 @@
         autoSplit: true,
         onSplit(self) {
           mostrar(el);
+          // la máscara de cada línea cortaba las colas de la g y la j: un poco más de aire abajo, sin mover el texto
+          self.masks.forEach(m => { m.style.paddingBottom = '.16em'; m.style.marginBottom = '-.16em'; });
           return G.from(self.lines, {
-            yPercent: 115,
+            yPercent: 130,
             duration: M.linea,
             ease: M.ease,
             stagger: M.stagger,

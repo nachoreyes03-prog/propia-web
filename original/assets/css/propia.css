@@ -753,15 +753,17 @@ a:hover .foto img, .foto.zoom:hover img { transform: scale(1.06); }
 
 /* ---------- ronda de Mariano (21-dic): su bio va antes del estudio y los cargos llevan "Se desempeñó como" */
 .cargos-ex { margin-bottom: 14px; color: var(--tinta-2); font-size: .975rem; }
-/* la cerradura mira un apretón de manos (antes un chalet): el círculo enmarca los pulgares */
-.hero { --zoom: 1.8; }
-.hero-foto img { transform-origin: 29% 100%; }
-@media (min-width: 761px) and (orientation: portrait) {   /* tablet parada: la foto se recorta distinto y el apretón quedaba fuera */
+/* la cerradura arranca blanca (23-dic: "queda raro que haya un dedo detrás del agujero") y al scrollear aparece
+   el apretón de manos; el zoom y el origen lo dejan detrás del agujero cuando el blanco se va */
+.hero-blanco { position: absolute; inset: 0; background: var(--claro); will-change: opacity; }
+.hero { --zoom: 1.2; }
+.hero-foto img { object-position: 50% 50%; transform-origin: 0% 50%; }
+@media (min-width: 761px) and (orientation: portrait) {   /* tablet parada: la foto se recorta distinto */
   .hero { --zoom: 1.3; }
-  .hero-foto img { object-position: 62% 40%; transform-origin: 60% 40%; }
+  .hero-foto img { object-position: 62% 40%; transform-origin: 60% 100%; }
 }
 .srv-pan .intro + .intro { margin-top: 0; }   /* edificios nuevos + fideicomisos: dos párrafos seguidos */
-@media (max-width: 760px) {   /* en el celu la cerradura es chica: el círculo muestra la punta de un pulgar */
+@media (max-width: 760px) {
   .hero { --zoom: 1.32; }
   .hero-foto img { object-position: 54% 50%; transform-origin: 40% 100%; }
 }
