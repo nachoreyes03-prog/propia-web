@@ -133,3 +133,6 @@ p { text-wrap: pretty; }
 /* si el JS no corre, todo se ve igual (los títulos solo se ocultan mientras se arma la animación) */
 .js [data-lineas] { visibility: hidden; animation: aparece 0s 2.5s forwards; }
 @keyframes aparece { to { visibility: visible; } }
+
+/* sin teléfono todavía: "Llamar" y el número del pie no se ven (comun.js) */
+[data-tel][hidden], [data-sin-tel][hidden] { display: none !important; }

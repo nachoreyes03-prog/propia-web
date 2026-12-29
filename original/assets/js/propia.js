@@ -200,15 +200,25 @@
     const pie = visor.querySelector('[data-pie]');
     const num = visor.querySelector('[data-pie-num]');
     let actual = -1;
+    /* la foto cambia recién cuando la nueva está cargada: mientras tanto queda la anterior, nunca un recuadro vacío */
+    const mostrar = i => {
+      const im = fotos[i].querySelector('img');
+      if (!im || (im.complete && im.naturalWidth)) { fotos.forEach((f, k) => f.classList.toggle('is-on', k === i)); return; }
+      im.loading = 'eager';
+      im.addEventListener('load', () => { if (actual === i) mostrar(i); }, { once: true });
+    };
     const activar = i => {
       if (i === actual) return;
       actual = i;
-      fotos.forEach((f, k) => f.classList.toggle('is-on', k === i));
+      mostrar(i);
       filas.forEach((f, k) => f.classList.toggle('is-on', k === i));
       if (pie) pie.textContent = filas[i].dataset.pie || '';
       if (num) num.textContent = String(i + 1).padStart(2, '0');
     };
     activar(0);
+    /* las seis se piden apenas termina de cargar la página, no al llegar a la sección (en el celular el visor no se ve) */
+    const pedir = () => { if (getComputedStyle(visor).display !== 'none') fotos.forEach(f => { const im = f.querySelector('img'); if (im) im.loading = 'eager'; }); };
+    if (d.readyState === 'complete') pedir(); else addEventListener('load', pedir, { once: true });
     filas.forEach((f, i) => {
       f.addEventListener('mouseenter', () => activar(i));
       f.addEventListener('focus', () => activar(i));

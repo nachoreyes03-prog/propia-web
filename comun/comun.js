@@ -8,9 +8,9 @@
   'use strict';
 
   const CONFIG = {
-    whatsapp: '5492230000000',      // NÚMERO DE PRUEBA: poner acá el WhatsApp de Mariano (54 9 + característica + número)
-    telefono: '+5492230000000',     // ídem, para el botón Llamar
-    telefonoTexto: '223 000-0000',  // ídem, como se lee en el pie (después de cambiarlo, correr generar.pl)
+    whatsapp: '5491154001606',      // el celular de Mariano (29-dic): 54 9 + característica + número
+    telefono: '',                   // el 0800 va a estar en marzo de 2027: acá va lo que marca, todo junto ('0800…')
+    telefonoTexto: '',              // y acá cómo se lee en el pie. Vacíos = no se ven "Llamar" ni el número (después, correr generar.pl)
     mail: 'info@propiaderechoinmobiliario.com',
     hola: 'Hola, quiero hacer una consulta.',
     por: t => 'Hola, quiero consultar por ' + t + '.'
@@ -29,7 +29,8 @@
     a.href = waUrl(a.dataset.wa ? CONFIG.por(a.dataset.wa) : CONFIG.hola);
     a.target = '_blank'; a.rel = 'noopener';
   });
-  $$('[data-tel]').forEach(a => { a.href = 'tel:' + CONFIG.telefono; });
+  $$('[data-tel]').forEach(a => { a.hidden = !CONFIG.telefono; if (CONFIG.telefono) a.href = 'tel:' + CONFIG.telefono; });
+  $$('[data-sin-tel]').forEach(a => { a.hidden = !!CONFIG.telefono; });   // el WhatsApp del pie le deja su lugar al número
 
   /* ---------- paneles que se abren en el lugar ---------- */
   function abrir(btn, si) {

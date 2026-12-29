@@ -87,6 +87,7 @@
 .ct-tel { grid-column: 8 / 11; margin-inline: 4px; background: var(--grafito); color: var(--claro); }
 .ct-tel:hover { background: #2a2a2a; }
 .ct-mail { grid-column: 11 / -1; margin-inline: 4px var(--aire); background: var(--claro); color: var(--grafito); }
+.ct-tel[hidden] + .ct-mail { grid-column: 8 / -1; }   /* sin "Llamar" (hasta el 0800), Mail ocupa su lugar */
 .ct-mail:hover { background: #d3dbe0; }
 .cto-sedes { grid-column: 2 / 14; grid-row: 3; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-top: clamp(40px, 5vw, 64px); }
 .cto-sedes li { display: grid; gap: 4px; align-content: start; padding-right: var(--g); }
@@ -155,6 +156,7 @@
   .ct-wa { grid-column: 1 / -1; margin-inline: var(--aire); }
   .ct-tel { grid-column: 1 / 8; grid-row: 3; margin: 8px 4px 0 var(--aire); }
   .ct-mail { grid-column: 8 / -1; grid-row: 3; margin: 8px var(--aire) 0 4px; }
+  .ct-tel[hidden] + .ct-mail { grid-column: 1 / -1; margin-left: var(--aire); }
   .cto-tile { min-height: 120px; }
   .cto-sedes { grid-row: 4; }
   .cto-sedes li:nth-child(n) { grid-column: 1 / -1; padding-bottom: 18px; }
